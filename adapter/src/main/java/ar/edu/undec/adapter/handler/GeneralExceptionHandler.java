@@ -20,13 +20,17 @@ import vehiculo.exception.VehiculoNoEncontradoException;
 @ControllerAdvice
 public class GeneralExceptionHandler {
 
-    @ExceptionHandler({FailedMapperException.class, DataBaseException.class,
-            PatenteNulaException.class, PatenteFormatoInvalidoException.class,
+    @ExceptionHandler({FailedMapperException.class, PatenteNulaException.class, PatenteFormatoInvalidoException.class,
             IdNuloException.class, MarcaNulaException.class,
             FechaIngresoNulaException.class, FechaIngresoFuturaException.class,
             TipoVehiculoNuloException.class, TarifaDiariaInvalidaException.class})
     public ResponseEntity<?> handlerBadRequest(RuntimeException ex) {
         return ResponseEntity.badRequest().body(ex.getMessage());
+    }
+
+    @ExceptionHandler(DataBaseException.class)
+    public ResponseEntity<?> handlerDataBaseException(DataBaseException ex) {
+        return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR).body(ex.getMessage());
     }
 
     @ExceptionHandler(VehiculoDuplicadoException.class)
