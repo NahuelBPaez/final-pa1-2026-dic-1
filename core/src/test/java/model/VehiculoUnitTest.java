@@ -1,0 +1,71 @@
+package model;
+
+import org.junit.jupiter.api.Test;
+import vehiculo.exception.PatenteFormatoInvalidoException;
+import vehiculo.exception.PatenteNulaException;
+import vehiculo.modelo.TipoVehiculo;
+import vehiculo.modelo.Vehiculo;
+
+import java.time.LocalDate;
+
+import static org.junit.jupiter.api.Assertions.*;
+
+public class VehiculoUnitTest {
+
+    @Test
+    void factory_DeberiaCrearVehiculoCorrectamente() {
+        LocalDate fechaIngreso = LocalDate.of(2025, 5, 10);
+
+        Vehiculo vehiculo = Vehiculo.factory(
+                "AB123CD",
+                "Toyota",
+                fechaIngreso,
+                TipoVehiculo.CAMIONETA,
+                60000
+        );
+
+        assertNotNull(vehiculo);
+        assertNotNull(vehiculo.getId());
+        assertEquals("AB123CD", vehiculo.getPatente());
+        assertEquals("Toyota", vehiculo.getMarca());
+        assertEquals(fechaIngreso, vehiculo.getFechaIngreso());
+        assertEquals(TipoVehiculo.CAMIONETA, vehiculo.getTipo());
+        assertEquals(60000, vehiculo.getTarifaDiaria());
+    }
+
+    @Test
+    void factory_DeberiaLanzarExcepcionCuandoPatenteEsNula() {
+        assertThrows(
+                PatenteNulaException.class,
+                () -> Vehiculo.factory(
+                        null,
+                        "Toyota",
+                        LocalDate.of(2025, 5, 10),
+                        TipoVehiculo.CAMIONETA,
+                        60000
+                )
+        );
+    }
+
+    @Test
+    void factory_DeberiaLanzarExcepcionCuandoPatenteTieneFormatoInvalido() {
+        assertThrows(
+                PatenteFormatoInvalidoException.class,
+                () -> Vehiculo.factory(
+                        "ABC123",
+                        "Toyota",
+                        LocalDate.of(2025, 5, 10),
+                        TipoVehiculo.CAMIONETA,
+                        60000
+                )
+        );
+    }
+
+    // TODO: Agregar tests para cubrir el resto de las restricciones del enunciado:
+    // - reconstruir con id nulo
+    // - patente vacía / en blanco
+    // - marca nula / vacía
+    // - fecha de ingreso nula / posterior a la actual
+    // - tipo de vehículo nulo
+    // - tarifa diaria <= 0 y mínimos según tipo (AUTO, UTILITARIO, CAMIONETA)
+}
