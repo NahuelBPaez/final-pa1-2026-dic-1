@@ -1,5 +1,6 @@
 package ar.edu.undec.adapter.service.vehiculo.model;
 
+import com.fasterxml.jackson.annotation.JsonCreator;
 import com.fasterxml.jackson.annotation.JsonProperty;
 import vehiculo.modelo.TipoVehiculo;
 
@@ -19,8 +20,14 @@ public class VehiculoDTO {
     @JsonProperty("tarifa_diaria")
     private final double tarifaDiaria;
 
-    public VehiculoDTO(UUID id, String patente, String marca, LocalDate fechaIngreso,
-                       TipoVehiculo tipo, double tarifaDiaria) {
+    @JsonCreator
+    public VehiculoDTO(
+            @JsonProperty("id") UUID id,
+            @JsonProperty("patente") String patente,
+            @JsonProperty("marca") String marca,
+            @JsonProperty("fecha_ingreso") LocalDate fechaIngreso,
+            @JsonProperty("tipo") TipoVehiculo tipo,
+            @JsonProperty("tarifa_diaria") double tarifaDiaria) {
         this.id = id;
         this.patente = patente;
         this.marca = marca;
