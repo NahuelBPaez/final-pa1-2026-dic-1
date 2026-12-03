@@ -7,6 +7,7 @@ import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 import vehiculo.input.ListarVehiculosInput;
+import vehiculo.modelo.Vehiculo;
 
 import java.util.List;
 
@@ -24,6 +25,13 @@ public class ListarVehiculosController {
 
     @GetMapping
     public ResponseEntity<List<VehiculoDTO>> listarVehiculos() {
-        throw new UnsupportedOperationException();
+        List<Vehiculo> vehiculos = listarVehiculosInput.listarVehiculos();
+        if (vehiculos.isEmpty()) {
+            return ResponseEntity.noContent().build();
+        }
+        List<VehiculoDTO> dtos = vehiculos.stream()
+                .map(vehiculoServiceMapper::toDto)
+                .toList();
+        return ResponseEntity.ok(dtos);
     }
 }

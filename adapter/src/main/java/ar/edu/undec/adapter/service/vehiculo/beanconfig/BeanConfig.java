@@ -2,8 +2,14 @@ package ar.edu.undec.adapter.service.vehiculo.beanconfig;
 
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
+import vehiculo.input.BuscarVehiculoPorPatenteInput;
+import vehiculo.input.ListarVehiculosInput;
 import vehiculo.input.RegistrarVehiculoInput;
+import vehiculo.output.BuscarVehiculoPorPatenteRepository;
+import vehiculo.output.ListarVehiculosRepository;
 import vehiculo.output.RegistrarVehiculoRepository;
+import vehiculo.usecase.BuscarVehiculoPorPatenteUseCase;
+import vehiculo.usecase.ListarVehiculosUseCase;
 import vehiculo.usecase.RegistrarVehiculoUseCase;
 
 @Configuration
@@ -12,5 +18,16 @@ public class BeanConfig {
     public RegistrarVehiculoInput registrarVehiculoInput(
             RegistrarVehiculoRepository registrarVehiculoRepository) {
         return new RegistrarVehiculoUseCase(registrarVehiculoRepository);
+    }
+
+    @Bean
+    public ListarVehiculosInput listarVehiculosInput(ListarVehiculosRepository repository) {
+        return new ListarVehiculosUseCase(repository);
+    }
+
+    @Bean
+    public BuscarVehiculoPorPatenteInput buscarVehiculoPorPatenteInput(
+            BuscarVehiculoPorPatenteRepository repository) {
+        return new BuscarVehiculoPorPatenteUseCase(repository);
     }
 }

@@ -8,6 +8,7 @@ import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 import vehiculo.input.BuscarVehiculoPorPatenteInput;
+import vehiculo.modelo.Vehiculo;
 
 @RestController
 @RequestMapping("/vehiculos")
@@ -24,6 +25,7 @@ public class BuscarVehiculoPorPatenteController {
 
     @GetMapping("/{patente}")
     public ResponseEntity<VehiculoDTO> buscarPorPatente(@PathVariable String patente) {
-        throw new UnsupportedOperationException();
+        Vehiculo vehiculo = buscarVehiculoPorPatenteInput.buscarPorPatente(patente);
+        return ResponseEntity.ok(vehiculoServiceMapper.toDto(vehiculo));
     }
 }
